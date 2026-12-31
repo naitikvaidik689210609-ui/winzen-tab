@@ -1,0 +1,80 @@
+# WinZen Tab configuration. Text accepts MiniMessage, & color codes and &#RRGGBB.
+# Fonts:        {sc}small caps{/sc} {bold}..{/bold} {sans}..{/sans} {mono}..{/mono} {wide}..{/wide} {script}..{/script}
+# Animations:   %anim:name%
+# Placeholders: %player% %displayname% %ping% %ping_color% %online% %max% %world% %tps% %time% %date%
+#               %group% %prefix% %suffix% %balance% (needs Vault) and any PlaceholderAPI placeholder
+settings:
+  update-interval: 2          # ticks between redraws (1-200)
+  header-footer: true
+  player-names: true
+  sorting: true
+  command-cooldown-seconds: 3
+  time-format: "HH:mm"
+  date-format: "dd MMM yyyy"
+
+# A layout applies to the worlds it lists (* is a wildcard). "default" is the fallback.
+layouts:
+  default:
+    worlds: []
+    header:
+      - ""
+      - "%anim:logo%"
+      - "<gray>{sc}welcome{/sc} <white>%player%"
+      - "%anim:divider%"
+    footer:
+      - "%anim:divider%"
+      - "<gray>{sc}online{/sc} <green>%online%<dark_gray>/<gray>%max%  <dark_gray>|  <gray>{sc}ping{/sc} %ping_color%%ping%ms"
+      - "<gray>{sc}tps{/sc} <aqua>%tps%  <dark_gray>|  <gray>{sc}time{/sc} <yellow>%time%"
+      - "%anim:store%"
+      - ""
+  nether:
+    worlds: ["*nether*"]
+    header:
+      - ""
+      - "<gradient:#ff512f:#f09819><bold>{sc}the nether{/sc}</bold></gradient>"
+      - ""
+    footer:
+      - "<gray>%online% {sc}online{/sc}"
+
+# Group = the player has permission winzentab.group.<name> (or the one set here).
+# LuckPerms: /lp group admin permission set winzentab.group.admin true
+# Highest weight wins and is listed first. "default" matches everyone.
+groups:
+  owner:
+    weight: 100
+    prefix: "<gradient:#ff0844:#ffb199><bold>{sc}owner{/sc}</bold></gradient> "
+    suffix: " <red>✦"
+  admin:
+    weight: 80
+    prefix: "<red>{sc}admin{/sc}</red> <dark_gray>» "
+    suffix: ""
+  vip:
+    weight: 40
+    prefix: "<gold>{sc}vip{/sc}</gold> "
+    suffix: ""
+  default:
+    weight: 0
+    prefix: "<gray>"
+    suffix: ""
+
+name-format: "%prefix%<white>%player%%suffix% <dark_gray>[%ping_color%%ping%<dark_gray>]"
+
+# Types: frames, gradient, rainbow, scroll, typewriter, shine. interval = ticks per step.
+animations:
+  logo:
+    type: gradient
+    interval: 2
+    speed: 0.05
+    text: "<bold>✦ {wide}WINZEN{/wide} ✦</bold>"
+    colors: ["#00f5ff", "#b14eff", "#00f5ff"]
+  divider:
+    type: shine
+    interval: 2
+    text: "━━━━━━━━━━━━━━━━━━━━━━━━"
+    colors: ["#3a3a5a", "#9ffcff"]
+  store:
+    type: frames
+    interval: 40
+    frames:
+      - "<gold>★ {sc}store.example.net{/sc} ★"
+      - "<aqua>✉ {sc}discord.gg/example{/sc} ✉"

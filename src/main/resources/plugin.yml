@@ -1,0 +1,44 @@
+name: WinZenTab
+version: '1.0.0'
+main: com.winzen.winzentab.WinZenTabPlugin
+api-version: '26.3'
+description: Animated, fully configurable tab list with in-game editor
+author: WinZen
+softdepend: [PlaceholderAPI, Vault, LuckPerms]
+commands:
+  winzentab:
+    description: WinZen Tab commands
+    usage: /winzentab help
+    aliases: [wzt, wztab]
+permissions:
+  winzentab.admin:
+    default: op
+    children:
+      winzentab.command.help: true
+      winzentab.command.editor: true
+      winzentab.command.reload: true
+      winzentab.command.toggle: true
+      winzentab.command.toggle.others: true
+      winzentab.command.preview: true
+      winzentab.command.fonts: true
+      winzentab.command.info: true
+      winzentab.command.set: true
+      winzentab.command.get: true
+      winzentab.command.line: true
+      winzentab.command.layout: true
+      winzentab.command.group: true
+      winzentab.command.anim: true
+  winzentab.command.help: {default: true}
+  winzentab.command.toggle: {default: true}
+  winzentab.command.toggle.others: {default: op}
+  winzentab.command.editor: {default: op}
+  winzentab.command.reload: {default: op}
+  winzentab.command.preview: {default: op}
+  winzentab.command.fonts: {default: op}
+  winzentab.command.info: {default: op}
+  winzentab.command.set: {default: op}
+  winzentab.command.get: {default: op}
+  winzentab.command.line: {default: op}
+  winzentab.command.layout: {default: op}
+  winzentab.command.group: {default: op}
+  winzentab.command.anim: {default: op}
